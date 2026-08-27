@@ -23,6 +23,7 @@ Obsidian vault'undaki notları veya bağlantıları değiştirmeden, grafiği ay
 - Diğer kümeler ve bağlantısız notlar hilali oluşturur.
 - Hilal Türk kırmızısı (`#E30A17`), yıldız sıcak beyazdır.
 - Mevcut bağlantı çizgileri korunur.
+- Şekillerin birleşik görünmemesi için hilal ile yıldız arasındaki çapraz çizgiler yalnızca bu görünümde gizlenir; not bağlantıları değişmez.
 - Noktaya tıklamak ilgili notu açar; sürükleme ve yakınlaştırma desteklenir.
 
 ## Kurulum

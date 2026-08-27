@@ -79,6 +79,10 @@ function samplePolygonWithOutline(polygon, count, bounds, seedOffset) {
   ));
 }
 
+function hasStarClearance(x, y) {
+  return ((x - 0.43) / 0.50) ** 2 + (y / 0.50) ** 2 >= 1;
+}
+
 function sampleCrescent(count) {
   if (count === 0) return [];
   const outer = { cx: -0.20, cy: 0, rx: 0.63, ry: 0.83 };
@@ -91,17 +95,19 @@ function sampleCrescent(count) {
   // in small vaults with only a few dozen notes outside the main component.
   for (let index = 0; index < outerCount; index += 1) {
     const angle = 0.34 + (index / Math.max(1, outerCount - 1)) * (Math.PI * 2 - 0.68);
-    points.push({
+    const point = {
       x: outer.cx + Math.cos(angle) * outer.rx,
       y: outer.cy + Math.sin(angle) * outer.ry,
-    });
+    };
+    if (hasStarClearance(point.x, point.y)) points.push(point);
   }
   for (let index = 0; index < innerCount; index += 1) {
     const angle = Math.PI * 0.68 + (index / Math.max(1, innerCount - 1)) * Math.PI * 0.64;
-    points.push({
+    const point = {
       x: inner.cx + Math.cos(angle) * inner.rx,
       y: inner.cy + Math.sin(angle) * inner.ry,
-    });
+    };
+    if (hasStarClearance(point.x, point.y)) points.push(point);
   }
 
   return points.concat(sampleShape(
@@ -109,7 +115,7 @@ function sampleCrescent(count) {
     (x, y) => {
       const insideOuter = ((x - outer.cx) / outer.rx) ** 2 + ((y - outer.cy) / outer.ry) ** 2 <= 1;
       const insideInner = ((x - inner.cx) / inner.rx) ** 2 + ((y - inner.cy) / inner.ry) ** 2 < 1;
-      return insideOuter && !insideInner;
+      return insideOuter && !insideInner && hasStarClearance(x, y);
     },
     { minX: -0.84, maxX: 0.43, minY: -0.84, maxY: 0.84 },
     79,
@@ -370,10 +376,11 @@ class AyYildizGraphView extends ItemView {
     const styles = getComputedStyle(this.containerEl);
     context.lineWidth = Math.max(0.3, Math.min(0.85, this.transform.scale / 650));
     for (const edge of this.graph.edges) {
+      const sameRegion = edge.source.region === edge.target.region;
+      if (!sameRegion) continue;
       const a = this.graphToScreen(edge.source);
       const b = this.graphToScreen(edge.target);
-      const sameRegion = edge.source.region === edge.target.region;
-      context.strokeStyle = edge.source.region === "star" && sameRegion
+      context.strokeStyle = edge.source.region === "star"
         ? "rgba(255, 250, 245, 0.14)"
         : "rgba(227, 10, 23, 0.18)";
       context.beginPath();
@@ -478,6 +485,7 @@ module.exports = AyYildizGraphPlugin;
 module.exports.__test = {
   assignAyYildizLayout,
   buildGraph,
+  hasStarClearance,
   largestConnectedComponent,
   makeStarPolygon,
   pointInPolygon,

@@ -48,6 +48,7 @@ assert.equal(__test.pointInPolygon(0, 0, star), true);
 const crescent = __test.sampleCrescent(105);
 assert.equal(crescent.length, 105);
 assert.ok(crescent.every((point) => Number.isFinite(point.x) && Number.isFinite(point.y)));
+assert.ok(crescent.every((point) => __test.hasStarClearance(point.x, point.y)));
 
 const outlinedStar = __test.samplePolygonWithOutline(star, 197, {
   minX: -1,
