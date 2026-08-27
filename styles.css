@@ -1,0 +1,40 @@
+.ay-yildiz-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--background-primary);
+}
+
+.ay-yildiz-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.ay-yildiz-canvas:active {
+  cursor: grabbing;
+}
+
+.ay-yildiz-toolbar {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: color-mix(in srgb, var(--background-secondary) 90%, transparent);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.ay-yildiz-fit {
+  padding: 4px 8px;
+  font-size: var(--font-ui-smaller);
+}

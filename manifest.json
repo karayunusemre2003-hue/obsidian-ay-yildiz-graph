@@ -1,0 +1,9 @@
+{
+  "id": "ay-yildiz-graph",
+  "name": "Ay-Yıldız Grafik",
+  "version": "0.2.0",
+  "minAppVersion": "1.5.0",
+  "description": "Vault içeriğini değiştirmeden not grafiğini kırmızı-beyaz ay-yıldız düzeninde gösterir.",
+  "author": "Yunus Kara",
+  "isDesktopOnly": false
+}
