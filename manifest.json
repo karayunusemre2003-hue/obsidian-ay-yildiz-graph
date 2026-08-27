@@ -3,7 +3,8 @@
   "name": "Ay-Yıldız Grafik",
   "version": "0.2.1",
   "minAppVersion": "1.5.0",
-  "description": "Vault içeriğini değiştirmeden not grafiğini kırmızı-beyaz ay-yıldız düzeninde gösterir.",
+  "description": "Display vault notes as a red and white crescent and star without changing files or graph settings.",
   "author": "Yunus Kara",
+  "authorUrl": "https://github.com/karayunusemre2003-hue",
   "isDesktopOnly": false
 }

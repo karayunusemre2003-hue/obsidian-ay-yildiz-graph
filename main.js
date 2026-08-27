@@ -422,14 +422,12 @@ class AyYildizGraphView extends ItemView {
 
 class AyYildizGraphPlugin extends Plugin {
   async onload() {
-    this.graphColorGroups = [];
-    await this.loadGraphColors();
     this.registerView(VIEW_TYPE, (leaf) => new AyYildizGraphView(leaf, this));
 
     this.addRibbonIcon("star", "Ay-Yıldız Grafik", () => this.activateView());
     this.addCommand({
-      id: "open-ay-yildiz-graph",
-      name: "Ay-Yıldız grafiğini aç",
+      id: "open-graph-view",
+      name: "Grafik görünümünü aç",
       callback: () => this.activateView(),
     });
 
@@ -447,22 +445,9 @@ class AyYildizGraphPlugin extends Plugin {
     // actions in Obsidian. Open the view once the workspace is ready so the
     // user immediately sees the visual change after enabling the plugin.
     this.app.workspace.onLayoutReady(() => {
-      window.setTimeout(() => this.activateView(true), 150);
+      this.openViewTimer = window.setTimeout(() => this.activateView(true), 150);
     });
-  }
-
-  async loadGraphColors() {
-    try {
-      const raw = await this.app.vault.adapter.read(".obsidian/graph.json");
-      const data = JSON.parse(raw);
-      this.graphColorGroups = (data.colorGroups || []).flatMap((group) => {
-        const match = /^path:\"([^\"]+)\"$/.exec(group.query || "");
-        if (!match || !group.color || typeof group.color.rgb !== "number") return [];
-        return [{ path: match[1], color: `#${group.color.rgb.toString(16).padStart(6, "0")}` }];
-      });
-    } catch (error) {
-      this.graphColorGroups = [];
-    }
+    this.register(() => window.clearTimeout(this.openViewTimer));
   }
 
   async activateView(showNotice = false) {
@@ -476,6 +461,7 @@ class AyYildizGraphPlugin extends Plugin {
   }
 
   onunload() {
+    window.clearTimeout(this.openViewTimer);
     this.app.workspace.detachLeavesOfType(VIEW_TYPE);
     new Notice("Ay-Yıldız Grafik kapatıldı; normal grafik görünümü değişmedi.");
   }

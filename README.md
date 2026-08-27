@@ -2,7 +2,31 @@
 
 Obsidian vault'undaki notları veya bağlantıları değiştirmeden, grafiği ayrı bir kırmızı-beyaz ay-yıldız görünümünde gösteren yerel eklenti.
 
-## Özellikler
+[English](#english) · [Türkçe](#türkçe)
+
+## English
+
+Ay-Yıldız Graph arranges an Obsidian vault as a red crescent and a white star
+without changing Markdown files, links, or the built-in Graph View settings.
+
+### Features
+
+- Places the largest connected component inside a five-pointed star.
+- Places smaller components and orphan notes inside a crescent.
+- Keeps the two shapes visually separate while preserving link data.
+- Supports zoom, pan, hover labels, and click-to-open.
+- Makes no network requests and collects no telemetry.
+
+### Installation
+
+1. Download `ay-yildiz-graph.zip` from the latest GitHub release.
+2. Extract it into your vault's `.obsidian/plugins/` directory.
+3. Reload Obsidian.
+4. Enable **Ay-Yıldız Graph** under **Settings → Community plugins**.
+
+## Türkçe
+
+### Özellikler
 
 - En büyük bağlı not kümesini beş köşeli yıldız olarak düzenler.
 - Diğer kümeleri ve bağlantısız notları hilal olarak düzenler.
@@ -40,7 +64,7 @@ dosyalarını `.obsidian/plugins/ay-yildiz-graph/` klasörüne kopyalamak yeterl
 
 Eklenti etkinleştirildiğinde **Ay-Yıldız Grafik** sekmesi otomatik açılır. Daha
 sonra sol şeritteki yıldız simgesinden veya Komut Paleti'ndeki
-**Ay-Yıldız grafiğini aç** komutundan tekrar açabilirsiniz.
+**Grafik görünümünü aç** komutundan tekrar açabilirsiniz.
 
 ## Gizlilik
 
